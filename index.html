@@ -13,20 +13,84 @@
 <main class="wrap">
 <section class="hero"><div class="eyebrow">Community leaderboard · Geometry Dash</div><h1>THE DEMON LIST</h1><p>Clasificación comunitaria inspirada en Global Demonlist. Consulta la posición de los niveles, sus puntos y los récords de cada jugador.</p><div class="stats"><div class="stat"><strong id="levelCount">3</strong><span>NIVELES EN LA LISTA</span></div><div class="stat"><strong id="playerCount">1</strong><span>JUGADORES</span></div><div class="stat"><strong id="recordCount">2</strong><span>RÉCORDS</span></div></div></section>
 <div id="rankings" class="view"><section class="panel"><div class="section-head"><h2>🏆 Demon Rankings</h2><div class="tools"><input id="levelSearch" placeholder="Buscar nivel..."><select id="difficulty"><option value="all">Todas las dificultades</option><option>Extreme Demon</option><option>Insane Demon</option><option>Hard Demon</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Pos. GDL</th><th>Nivel</th><th>Creador</th><th>Dificultad</th><th>Puntos (100%)</th><th>ID</th></tr></thead><tbody id="levelsBody"></tbody></table></div><div class="notice">La posición GDL es una referencia externa para ordenar los niveles. Los puntos de esta web usan una escala propia: Grief (#1) = 1,000.00 puntos. No son puntos oficiales de Global Demonlist.</div></section></div>
-<div id="players" class="view hidden"><section class="panel"><div class="section-head"><h2>🌟 Player Rankings</h2><input id="playerSearch" placeholder="Buscar jugador..."></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Jugador</th><th>Récords</th><th>Puntos</th></tr></thead><tbody id="playersBody"></tbody></table></div></section><section class="panel"><h2>Perfil destacado</h2><div id="featured"></div></section></div>
+<div id="players" class="view hidden"><section class="panel"><div class="section-head"><h2>🌟 Player Rankings</h2><input id="playerSearch" placeholder="Buscar jugador..."></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Jugador</th><th>Récords</th><th>Puntos</th></tr></thead><tbody id="playersBody"></tbody></table></div></section><section class="panel"><h2>Perfil destacado</h2><div id="featured"></div>
+<div class="notice">Según el perfil público de Global Demonlist: hardest #305 Congregation; Bloodlust aparece al 90%. Los nuevos datos Bloodlust 100% y Shardscapes 73% se conservan como aportes comunitarios, sin sustituir el registro oficial.</div>
+<h3>Verificaciones de GuitarHeroStyles</h3><div class="achievement"><div><strong>PanaSonic</strong><small>Verificado por GuitarHeroStyles</small></div><b class="pill active">Verificado</b></div>
+<div class="achievement"><div><strong>Pumped Up Kicks</strong><small>Verificado por GuitarHeroStyles</small></div><b class="pill active">Verificado</b></div>
+<div class="achievement"><div><strong>ElectroLux</strong><small>Verificado por GuitarHeroStyles</small></div><b class="pill active">Verificado</b></div>
+<p class="note"><a href="https://demonlist.org/profile/14126" target="_blank" rel="noopener">Ficha de GuitarHeroStyles en Global Demonlist ↗</a> · <a href="https://demonlist.org/leaderboard/players" target="_blank" rel="noopener">Ranking global de jugadores ↗</a></p>
+</section></div>
 <div id="submit" class="view hidden"><section class="panel"><h2>➕ Registrar un récord</h2><p class="sub">Registra una completion o una progresión. Los cambios se guardan en este navegador.</p><form id="recordForm"><label>Jugador<input name="player" required placeholder="Nombre del jugador"></label><label>Nivel<input name="level" required placeholder="Nombre del nivel"></label><label>Progreso (%)<input name="progress" type="number" min="1" max="100" required placeholder="100"></label><label>Tipo<select name="type"><option value="completion">Completado</option><option value="progress">Progreso</option></select></label><label>Prueba (URL opcional)<input name="proof" type="url" placeholder="https://youtube.com/..."></label><label>Fecha<input name="date" type="date"></label><button type="submit">Guardar récord</button></form><p class="note">Los niveles nuevos se crean como “Pendiente de clasificación” y no dan puntos hasta que se les asigne una posición.</p></section></div>
 </main><footer class="wrap">Demon List GD · Proyecto comunitario independiente, no afiliado a RobTop, Pointercrate ni Global Demonlist.</footer>
 <script>
-const VERSION="3";
+const VERSION="4";
+const GDL_PROFILE="https://demonlist.org/profile/14126";
+const GDL_LEADERBOARD="https://demonlist.org/leaderboard/players";
 const seedLevels=[
 {name:"Grief",creator:"icedcave",difficulty:"Extreme Demon",id:"",globalRank:1,status:"Main List"},
-{name:"Shardscapes",creator:"ItzKiba",difficulty:"Extreme Demon",id:"79997992",globalRank:268,status:"Advanced"},
-{name:"Bloodlust",creator:"Knobbelboy",difficulty:"Extreme Demon",id:"38159802",globalRank:293,status:"Advanced"}
+{name:"Bloodlust",creator:"knobbelboy",difficulty:"Extreme Demon",id:"42584142",globalRank:293,status:"Advanced"},
+{name:"Congregation",creator:"Presta",difficulty:"Extreme Demon",id:"",globalRank:305,status:"Advanced"},
+{name:"Shardscapes",creator:"ItzKiba",difficulty:"Extreme Demon",id:"79997992",globalRank:null,status:"Community record"},
+{name:"Betrayal of Fate",creator:"",difficulty:"Extreme Demon",id:"",globalRank:933,status:"Unbounded"},
+{name:"Pumped Up Kicks",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1351,status:"Unbounded"},
+{name:"ElectroLux",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1525,status:"Unbounded"},
+{name:"PanaSonic",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1206,status:"Unbounded"},
+{name:"Freedom08",creator:"",difficulty:"Extreme Demon",id:"",globalRank:587,status:"Unbounded"},
+{name:"Digital Descent",creator:"",difficulty:"Extreme Demon",id:"",globalRank:612,status:"Unbounded"},
+{name:"Sonic Wave",creator:"",difficulty:"Extreme Demon",id:"",globalRank:479,status:"Unbounded"},
+{name:"Delta Interface",creator:"",difficulty:"Extreme Demon",id:"",globalRank:629,status:"Unbounded"},
+{name:"xo",creator:"",difficulty:"Extreme Demon",id:"",globalRank:503,status:"Unbounded"},
+{name:"HyperSonic",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1615,status:"Unbounded"},
+{name:"Red World",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1788,status:"Unbounded"},
+{name:"Phobos",creator:"",difficulty:"Extreme Demon",id:"",globalRank:910,status:"Unbounded"},
+{name:"Bloodbath",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1071,status:"Unbounded"},
+{name:"Yatagarasu",creator:"",difficulty:"Extreme Demon",id:"",globalRank:470,status:"Unbounded"},
+{name:"Dark Odyssey",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1687,status:"Unbounded"},
+{name:"Thanatophobia",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1766,status:"Unbounded"},
+{name:"Leyak",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1837,status:"Unbounded"},
+{name:"True Values of Life",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1776,status:"Unbounded"},
+{name:"Reanimate",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1492,status:"Unbounded"},
+{name:"Pandemonium",creator:"",difficulty:"Extreme Demon",id:"",globalRank:747,status:"Unbounded"},
+{name:"Breakout",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1549,status:"Unbounded"},
+{name:"Heartbeat",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1352,status:"Unbounded"},
+{name:"SubSonic",creator:"",difficulty:"Extreme Demon",id:"",globalRank:805,status:"Unbounded"},
+{name:"AcropoliX",creator:"",difficulty:"Extreme Demon",id:"",globalRank:1661,status:"Unbounded"},
+{name:"Artificial Ascent",creator:"",difficulty:"Extreme Demon",id:"",globalRank:691,status:"Unbounded"},
+{name:"Sakupen Hell",creator:"",difficulty:"Extreme Demon",id:"",globalRank:942,status:"Unbounded"}
 ];
 const seedRecords=[
-{player:"GuitarHeroStyles",level:"Bloodlust",progress:100,type:"completion",date:"2023-09-04",proof:"https://www.youtube.com/watch?v=RMibTsso-kg"},
-{player:"GuitarHeroStyles",level:"Shardscapes",progress:73,type:"progress",date:"2026-11-19",proof:""}
+{player:"GuitarHeroStyles",level:"Betrayal of Fate",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Pumped Up Kicks",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"ElectroLux",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"PanaSonic",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Freedom08",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Digital Descent",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Sonic Wave",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Delta Interface",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"xo",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"HyperSonic",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Red World",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Phobos",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Bloodbath",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Yatagarasu",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Dark Odyssey",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Thanatophobia",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Leyak",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Bloodlust",progress:90,type:"progress",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Congregation",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"True Values of Life",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Reanimate",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Pandemonium",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Breakout",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Heartbeat",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"SubSonic",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"AcropoliX",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Artificial Ascent",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Sakupen Hell",progress:100,type:"completion",date:"",proof:""},
+{player:"GuitarHeroStyles",level:"Bloodlust",progress:100,type:"completion",date:"2023-09-04",proof:"https://www.youtube.com/watch?v=RMibTsso-kg",source:"Comunidad"},
+{player:"GuitarHeroStyles",level:"Shardscapes",progress:73,type:"progress",date:"2026-11-19",proof:"",source:"Comunidad"}
 ];
+const verifiedByGuitar=["PanaSonic","Pumped Up Kicks","ElectroLux"];
 let levels,records;
 try{const v=localStorage.getItem("gd_version");levels=v===VERSION?JSON.parse(localStorage.getItem("gd_levels")):null;records=v===VERSION?JSON.parse(localStorage.getItem("gd_records")):null}catch(e){}
 levels=Array.isArray(levels)?levels:seedLevels;records=Array.isArray(records)?records:seedRecords;
