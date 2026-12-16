@@ -22,7 +22,7 @@
 <section class="panel">
 <div class="section-head"><h2>🌐 Global Demonlist · datos en vivo</h2><span id="apiStatus" class="pill">Sin conectar</span></div>
 <p class="sub">Explora el catálogo oficial desde su API pública. Se cargan páginas de 50 elementos para evitar descargar decenas de miles de perfiles de golpe.</p>
-<div class="tools"><button id="showGlobalLevels" class="tab active">Niveles</button><button id="showGlobalPlayers" class="tab">Jugadores</button><input id="globalSearch" placeholder="Buscar en esta página..."></div>
+<div class="tools"><button id="showGlobalLevels" class="tab active">Niveles</button><button id="showGlobalPlayers" class="tab">Jugadores</button><input id="globalSearch" placeholder="Filtrar página; Enter busca jugadores en todo GDL"></div>
 <div class="section-head" style="margin-top:12px"><span id="globalSummary" class="sub">Aún no se han cargado datos.</span><div class="tools"><button id="globalPrev" disabled>← Anterior</button><button id="globalNext">Siguiente →</button></div></div>
 <div class="table-wrap"><table><thead id="globalHead"></thead><tbody id="globalBody"><tr><td class="empty">Abre esta sección para conectar con Global Demonlist.</td></tr></tbody></table></div>
 </section>
@@ -139,19 +139,42 @@ document.querySelector('[data-tab="global"]').addEventListener("click",()=>{if(!
 
 
 $("loadGuitarProfile").addEventListener("click",async()=>{
- $("loadGuitarProfile").disabled=true;$("loadGuitarProfile").textContent="Buscando perfil oficial…";
+ $("loadGuitarProfile").disabled=true;$("loadGuitarProfile").textContent="Cargando ficha oficial…";
  try{
-  let found=[];
-  for(const params of [{limit:1,offset:0,username:"GuitarHeroStyles"},{limit:1,offset:0,search:"GuitarHeroStyles"}]){
-   try{const r=await apiRequest(["/leaderboard/user/list","/users/top"],params);found=listFrom(r.data,["users","players","items","results","leaderboard"]);if(found.length)break}catch(e){}
-  }
-  if(!found.length)throw new Error("La API no encontró el usuario por nombre. Prueba desde la lista de jugadores.");
-  const p=normPlayer(found[0]);
   document.querySelector('[data-tab="global"]').click();
   await loadGlobalPlayer(14126,"GuitarHeroStyles");
  }catch(e){alert("No se pudo cargar el perfil: "+e.message)}
  finally{$("loadGuitarProfile").disabled=false;$("loadGuitarProfile").textContent="Cargar perfil oficial de GuitarHeroStyles"}
 });
+async function searchGlobalPlayers(query){
+ const q=query.trim();if(!q)return;
+ $("apiStatus").textContent="Buscando jugador…";$("globalBody").innerHTML='<tr><td class="empty">Buscando en el ranking global…</td></tr>';
+ let found=[];
+ for(const attempt of [
+  {path:"/leaderboard/user/list",params:{search:q,limit:50,offset:0}},
+  {path:"/leaderboard/user/list",params:{username:q,limit:50,offset:0}},
+  {path:"/users/top",params:{username:q,limit:50,offset:0}}
+ ]){
+  try{
+   const r=await apiRequest([attempt.path],attempt.params);
+   const arr=listFrom(r.data,["users","players","items","results","leaderboard"]);
+   const matches=arr.map(normPlayer).filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
+   if(matches.length){found=matches;break}
+  }catch(e){}
+ }
+ if(found.length){
+  globalKind="players";globalRows=found;globalOffset=0;globalLoaded=true;
+  $("showGlobalPlayers").classList.add("active");$("showGlobalLevels").classList.remove("active");
+  $("apiStatus").textContent="Búsqueda completada";
+  $("globalSummary").textContent="Coincidencias para: "+q;
+  $("globalPrev").disabled=true;$("globalNext").disabled=true;renderGlobalRows();
+ }else{
+  $("apiStatus").textContent="Sin coincidencias";
+  $("globalSummary").textContent="No se encontró ese nombre. Prueba con el nombre exacto o navega por páginas.";
+  $("globalBody").innerHTML='<tr><td class="empty">No se encontraron jugadores para '+esc(q)+'.</td></tr>';
+ }
+}
+$("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"&&globalKind==="players")searchGlobalPlayers($("globalSearch").value)});
 
 </script>
 </body></html>
