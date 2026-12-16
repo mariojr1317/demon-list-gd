@@ -81,7 +81,7 @@ async function loadGlobalPlayer(id,name,offset=0){
  try{
   let detail={},recData={};
   if(id&&id!=="undefined"){
-   if(offset===0){try{detail=(await apiRequest(["/user/get","/users"],{id})).data||{}}catch(e){}}
+   if(offset===0){try{detail=(await apiRequest(["/user/get","/users"],{id,user_id:id})).data||{}}catch(e){}}
    try{recData=(await apiRequest(["/user/record/list"],{user_id:id,limit:50,offset})).data||{}}catch(e){}
   }
   const recObject=detail.records||{};
@@ -93,10 +93,31 @@ async function loadGlobalPlayer(id,name,offset=0){
   if(!Object.keys(detail).length&&!Object.keys(recData).length)throw new Error("No se pudieron obtener los detalles de este jugador.");
   detail=detail.user||detail.player||detail;const hard=detail.hardest||{};
   const rows=records.map(r=>{const p=r.percent??r.progress??100;const n=r.level?.name??r.level_name??r.name??"Nivel";return '<div class="achievement"><div><strong>'+esc(n)+' · '+esc(p)+'%</strong><small>'+esc(r.video??r.proof??"Sin vídeo disponible")+'</small></div><b class="pill active">'+(Number(p)===100?"Completado":"Progreso")+'</b></div>'}).join("");
-  $("globalDetails").innerHTML='<div class="profile"><div><b>'+esc(detail.username??detail.name??name)+'</b><div class="sub">Puesto #'+esc(detail.place??"—")+' · '+esc(detail.country??"—")+' · '+esc(detail.score??"—")+' puntos</div></div><div><b>Hardest:</b> '+esc(hard.level_name??hard.name??"—")+(hard.place?" (#"+esc(hard.place)+")":"")+'</div></div><h3>Récords y completions</h3>'+(rows||'<p class="sub">No hay récords en esta página o la API no los devolvió.</p>')+'<div class="tools"><button id="playerRecordsPrev" '+(offset===0?"disabled":"")+'>Récords anteriores</button><button id="playerRecordsNext" '+(records.length<50?"disabled":"")+'>Más récords</button><span class="sub">Mostrando desde '+(offset+1)+'</span></div>';
+  $("globalDetails").innerHTML='<div class="profile"><div><b>'+esc(detail.username??detail.name??name)+'</b><div class="sub">Puesto #'+esc(detail.place??"—")+' · '+esc(detail.country??"—")+' · '+esc(detail.score??"—")+' puntos</div></div><div><b>Hardest:</b> '+esc(hard.level_name??hard.name??"—")+(hard.place?" (#"+esc(hard.place)+")":"")+'</div></div><h3>Récords y completions</h3>'+(rows||'<p class="sub">No hay récords en esta página o la API no los devolvió.</p>')+'<div class="tools"><button id="playerRecordsPrev" '+(offset===0?"disabled":"")+'>Récords anteriores</button><button id="playerRecordsNext" '+(records.length<50?"disabled":"")+'>Más récords</button><span class="sub">Mostrando desde '+(offset+1)+'</span></div><div class="tools"><button id="loadVerifications">Buscar verificaciones de este jugador</button></div><div id="playerVerifications"></div>';
+  $("loadVerifications").addEventListener("click",()=>loadVerifiedLevelsForPlayer(name));
   $("playerRecordsPrev").addEventListener("click",()=>loadGlobalPlayer(id,name,Math.max(0,offset-50)));
   $("playerRecordsNext").addEventListener("click",()=>loadGlobalPlayer(id,name,offset+50));
  }catch(e){$("globalDetails").textContent=e.message}
+}
+let gdlAllLevelsCache=null;
+async function loadVerifiedLevelsForPlayer(playerName){
+ const out=$("playerVerifications");out.textContent="Consultando verificadores de los niveles oficiales…";
+ try{
+  if(!gdlAllLevelsCache){
+   const all=[];
+   for(let offset=0;offset<5000;offset+=50){
+    const r=await apiRequest(["/level/classic/list","/levels/classic"],{limit:50,offset});
+    const batch=listFrom(r.data,["levels","items","results","list"]);
+    if(!batch.length)break;
+    all.push(...batch);
+    out.textContent="Revisando "+all.length+" niveles…";
+    if(batch.length<50)break;
+   }
+   gdlAllLevelsCache=all;
+  }
+  const matches=gdlAllLevelsCache.map(normLevel).filter(l=>String(l.verifier).toLowerCase().includes(playerName.toLowerCase()));
+  out.innerHTML='<h3>Niveles verificados ('+matches.length+')</h3>'+(matches.length?matches.map(l=>'<div class="achievement"><div><strong>'+esc(l.name)+'</strong><small>Verificador: '+esc(l.verifier)+(l.video?' · <a href="'+esc(l.video)+'" target="_blank" rel="noopener">Vídeo de verificación</a>':'')+'</small></div><b class="pill active">Verificado</b></div>').join(""):'<p class="sub">No se encontraron verificaciones con ese nombre en la lista actual.</p>');
+ }catch(e){out.textContent="No se pudieron cargar las verificaciones: "+e.message}
 }
 async function loadGlobalLevel(id,name,offset=0){
  $("globalDetailTitle").textContent="Nivel · "+name;$("globalDetails").textContent="Cargando verificaciones y récords…";
@@ -127,7 +148,7 @@ $("loadGuitarProfile").addEventListener("click",async()=>{
   if(!found.length)throw new Error("La API no encontró el usuario por nombre. Prueba desde la lista de jugadores.");
   const p=normPlayer(found[0]);
   document.querySelector('[data-tab="global"]').click();
-  await loadGlobalPlayer(p.id,p.name);
+  await loadGlobalPlayer(14126,"GuitarHeroStyles");
  }catch(e){alert("No se pudo cargar el perfil: "+e.message)}
  finally{$("loadGuitarProfile").disabled=false;$("loadGuitarProfile").textContent="Cargar perfil oficial de GuitarHeroStyles"}
 });
