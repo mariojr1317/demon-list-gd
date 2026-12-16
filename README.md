@@ -11,24 +11,30 @@ Clasificación comunitaria de Geometry Dash inspirada en Global Demonlist.
 
 ## Escala de puntos
 
-La lista usa una escala propia donde Grief, en la posición global #1, equivale a **1,000.00 puntos**. La fórmula aplicada es:
+La lista usa una escala propia donde Grief, en la posición global #1, equivale a **1,000.00 puntos**.
 
-`puntos de completion = 1000 / √posición`
+`puntos = 1000 / √posición`
 
-Las progresiones parciales reciben la proporción correspondiente al porcentaje conseguido. Por ejemplo, una progresión del 73% recibe el 73% del valor del nivel.
+Las progresiones parciales reciben la proporción correspondiente al porcentaje. Esta es una fórmula propia; **no es la puntuación oficial de Global Demonlist**.
 
-Esta fórmula es una decisión de esta web y **no es la fórmula oficial de Global Demonlist**. Las posiciones de Bloodlust (#293) y Shardscapes (#268) se muestran como referencias de Global Demonlist y pueden cambiar cuando esa lista se actualice.
+## GuitarHeroStyles
 
-## Récord inicial de GuitarHeroStyles
+Se incorporó el historial de récords que aparece en su ficha pública de Global Demonlist (perfil #14126), además de sus verificaciones registradas:
 
-- Bloodlust — 100% (completion).
-- Shardscapes — 73% (progreso).
+- **Hardest según GDL:** Congregation (#305).
+- **Bloodlust según GDL:** 90%.
+- **Verificaciones registradas:** PanaSonic, Pumped Up Kicks y ElectroLux.
+- **Récords publicados:** se precargaron los niveles y porcentajes que aparecen en su perfil de GDL.
+- **Aportes nuevos:** Bloodlust 100% y Shardscapes 73% se muestran aparte como aportes comunitarios pendientes de cotejo. No sustituyen el Bloodlust 90% del perfil de GDL ni reciben puntos hasta ser confirmados.
 
-Con las posiciones de referencia actuales, la web calcula aproximadamente **103.01 puntos** en total.
+Fuentes:
+- https://demonlist.org/profile/14126
+- https://demonlist.org/leaderboard/players
 
-## Datos y limitaciones
+## Alcance actual y limitaciones
 
-- La web guarda los cambios en `localStorage`; los récords añadidos desde un dispositivo no se sincronizan automáticamente con otros visitantes.
-- Los niveles añadidos por el formulario quedan pendientes de clasificación y no dan puntos hasta que se les asigne una posición.
-- Los récords iniciales son datos comunitarios precargados; la web no los verifica automáticamente.
-- Para una clasificación pública colaborativa hacen falta una base de datos compartida y un sistema de moderación de pruebas.
+- Esta actualización amplía el perfil de GuitarHeroStyles; **todavía no importa automáticamente los 55,000+ usuarios, 140,000+ récords y 1,800+ niveles de Global Demonlist**.
+- El ranking global completo y los perfiles de los demás jugadores se pueden consultar en Global Demonlist mediante los enlaces de la web. La sincronización automática con toda la API aún está pendiente de implementar y probar.
+- La web guarda los cambios del formulario en `localStorage`; no se sincronizan entre dispositivos.
+- Los récords comunitarios no se consideran verificados ni suman puntos automáticamente.
+- Las posiciones y los datos públicos pueden cambiar cuando Global Demonlist actualice su lista.
