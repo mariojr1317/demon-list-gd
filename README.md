@@ -1,6 +1,6 @@
 # Demon List GD
 
-Clasificación comunitaria de Geometry Dash inspirada en Global Demonlist.
+Demonlist comunitaria de Geometry Dash con consulta en vivo a la API pública de Global Demonlist.
 
 ## Publicar con GitHub Pages
 
@@ -9,32 +9,38 @@ Clasificación comunitaria de Geometry Dash inspirada en Global Demonlist.
 3. Abre **Actions** y comprueba que el workflow **Deploy Demon List to GitHub Pages** termine correctamente.
 4. La URL pública aparecerá en **Settings → Pages**.
 
-## Escala de puntos
+## Datos globales en vivo
 
-La lista usa una escala propia donde Grief, en la posición global #1, equivale a **1,000.00 puntos**.
+La pestaña **Global en vivo** consulta el catálogo oficial mediante la API pública de Global Demonlist:
 
-`puntos = 1000 / √posición`
+- **Niveles:** páginas de 50 niveles; muestra posición, creador y verificador.
+- **Jugadores:** páginas de 50 jugadores; muestra puesto, país, puntos y hardest.
+- **Perfiles:** al seleccionar un jugador se consultan sus récords y completions, con paginación.
+- **Niveles:** al seleccionar uno se consultan sus récords registrados, con paginación.
+- **Verificaciones:** el verificador y el vídeo disponible aparecen en la tabla de niveles.
 
-Las progresiones parciales reciben la proporción correspondiente al porcentaje. Esta es una fórmula propia; **no es la puntuación oficial de Global Demonlist**.
+El catálogo se consulta bajo demanda, no se copia completo al repositorio. Así se puede recorrer el catálogo completo sin cargar decenas de miles de perfiles y más de cien mil récords de golpe. Global Demonlist anuncia más de 55,000 usuarios, 140,000 récords y 1,800 niveles.
+
+API y documentación:
+- https://api.demonlist.org/docs
+- https://demonlist.org/
 
 ## GuitarHeroStyles
 
-Se incorporó el historial de récords que aparece en su ficha pública de Global Demonlist (perfil #14126), además de sus verificaciones registradas:
+El perfil comunitario conserva los dos logros que se indicaron para esta web:
 
-- **Hardest según GDL:** Congregation (#305).
-- **Bloodlust según GDL:** 90%.
-- **Verificaciones registradas:** PanaSonic, Pumped Up Kicks y ElectroLux.
-- **Récords publicados:** se precargaron los niveles y porcentajes que aparecen en su perfil de GDL.
-- **Aportes nuevos:** Bloodlust 100% y Shardscapes 73% se muestran aparte como aportes comunitarios pendientes de cotejo. No sustituyen el Bloodlust 90% del perfil de GDL ni reciben puntos hasta ser confirmados.
+- **Bloodlust — 100%**, con el vídeo aportado.
+- **Shardscapes — 73%**, marcado como progreso, no completion.
 
-Fuentes:
-- https://demonlist.org/profile/14126
-- https://demonlist.org/leaderboard/players
+Estos dos datos se identifican como aportes comunitarios y no se presentan como récords aprobados por Global Demonlist. El botón **Cargar perfil oficial de GuitarHeroStyles** intenta localizar su perfil en la API y mostrar sus datos oficiales y récords registrados.
 
-## Alcance actual y limitaciones
+## Puntos de la página comunitaria
 
-- Esta actualización amplía el perfil de GuitarHeroStyles; **todavía no importa automáticamente los 55,000+ usuarios, 140,000+ récords y 1,800+ niveles de Global Demonlist**.
-- El ranking global completo y los perfiles de los demás jugadores se pueden consultar en Global Demonlist mediante los enlaces de la web. La sincronización automática con toda la API aún está pendiente de implementar y probar.
-- La web guarda los cambios del formulario en `localStorage`; no se sincronizan entre dispositivos.
-- Los récords comunitarios no se consideran verificados ni suman puntos automáticamente.
-- Las posiciones y los datos públicos pueden cambiar cuando Global Demonlist actualice su lista.
+La tabla comunitaria mantiene una escala experimental propia en la que Grief (#1) equivale a 1,000 puntos, usando `1000 / √posición`. No es la fórmula oficial de Global Demonlist. Los datos consultados en la pestaña Global en vivo conservan la puntuación oficial publicada por GDL.
+
+## Limitaciones
+
+- La consulta global es paginada en bloques de 50; no descarga los 55,000+ perfiles y 140,000+ récords de una sola vez.
+- La disponibilidad de los detalles depende de los datos que exponga la API pública y de la conexión del navegador.
+- Los récords comunitarios guardados desde el formulario se almacenan en `localStorage` y no se sincronizan entre dispositivos.
+- Este proyecto es independiente y no está afiliado a RobTop ni a Global Demonlist.
